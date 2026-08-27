@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - Food Donation Connect</title>
+    <link href="https://cdn.jsdelivr.net/npm/[email protected]/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Poppins', sans-serif; }
+        body {
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #ff9966, #ff5e62);
+            padding: 40px;
+        }
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            color: white;
+        }
+        .top-bar h2 { font-weight: 700; }
+        .btn-gradient {
+            background: white;
+            color: #ff5e62;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .btn-gradient:hover { opacity: 0.9; color: #ff5e62; }
+        .card-custom {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            border: none;
+            height: 100%;
+        }
+        .card-custom h5 { font-weight: 700; color: #333; }
+        .badge-status {
+            padding: 6px 14px;
+            border-radius: 15px;
+            font-size: 13px;
+            font-weight: 600;
+            background: linear-gradient(135deg, #ff9966, #ff5e62);
+            color: white;
+        }
+        .empty-text { color: white; font-size: 1.1rem; }
+    </style>
+</head>
+<body>
+<div class="top-bar">
+    <h2>My Food Listings</h2>
+    <a href="/food/post" class="btn-gradient">+ Post Surplus Food</a>
+</div>
+
+{% if listings|length == 0 %}
+    <p class="empty-text">No listings yet. Click "Post Surplus Food" to add one.</p>
+{% endif %}
+
+<div class="row">
+    {% for item in listings %}
+    <div class="col-md-4 mb-3">
+        <div class="card-custom">
+            <h5>{{ item.food_type }}</h5>
+            <p class="mb-1"><strong>Quantity:</strong> {{ item.quantity }}</p>
+            <p class="mb-1"><strong>Location:</strong> {{ item.pickup_location }}</p>
+            <p class="mb-1"><strong>Expiry:</strong> {{ item.expiry_time }}</p>
+            <span class="badge-status">{{ item.status }}</span>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+</body>
+</html>

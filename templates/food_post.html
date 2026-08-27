@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Post Surplus Food - Food Donation Connect</title>
+    <link href="https://cdn.jsdelivr.net/npm/[email protected]/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Poppins', sans-serif; }
+        body {
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #ff9966, #ff5e62);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .card-custom {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 500px;
+        }
+        .form-control {
+            border-radius: 10px;
+            padding: 12px;
+            border: 1px solid #ddd;
+        }
+        .form-control:focus {
+            border-color: #ff5e62;
+            box-shadow: 0 0 0 3px rgba(255,94,98,0.15);
+        }
+        .btn-gradient {
+            background: linear-gradient(135deg, #ff9966, #ff5e62);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 600;
+            width: 100%;
+        }
+        .btn-gradient:hover { opacity: 0.9; color: white; }
+    </style>
+</head>
+<body>
+<div class="card-custom">
+    <h3 class="mb-4">Post Surplus Food</h3>
+    <form method="POST">
+        <div class="mb-3">
+            <label class="form-label">Food Type</label>
+            <input type="text" name="food_type" class="form-control" placeholder="e.g. Rice, Sabzi, Roti" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Quantity</label>
+            <input type="text" name="quantity" class="form-control" placeholder="e.g. 50 plates / 10 kg" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Pickup Location (Address)</label>
+            <input type="text" name="pickup_location" class="form-control" placeholder="e.g. XYZ Banquet Hall, Prayagraj" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Latitude</label>
+            <input type="text" name="latitude" class="form-control" placeholder="e.g. 25.4358" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Longitude</label>
+            <input type="text" name="longitude" class="form-control" placeholder="e.g. 81.8463" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Food Safe Until (Expiry Time)</label>
+            <input type="datetime-local" name="expiry_time" class="form-control" required>
+        </div>
+        <button type="submit" class="btn-gradient mt-2">Post Food</button>
+    </form>
+</div>
+</body>
+</html>

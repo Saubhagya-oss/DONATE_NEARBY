@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Food Donation Connect</title>
+    <link href="https://cdn.jsdelivr.net/npm/[email protected]/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Poppins', sans-serif; }
+        body {
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #ff9966, #ff5e62);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .hero {
+            text-align: center;
+            color: white;
+            max-width: 700px;
+        }
+        .hero h1 {
+            font-weight: 700;
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            margin-bottom: 40px;
+        }
+        .choice-cards {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .choice-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            width: 260px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            text-decoration: none;
+            color: #333;
+            transition: 0.3s;
+        }
+        .choice-card:hover {
+            transform: translateY(-5px);
+            color: #333;
+        }
+        .choice-card h4 {
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #ff5e62;
+        }
+        .choice-card p {
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 0;
+        }
+        .badge-custom {
+            background: rgba(255,255,255,0.2);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+<div class="hero">
+    <span class="badge-custom">Food Donation Connect</span>
+    <h1>Turning Surplus Food Into Smiles</h1>
+    <p>Connect your event with nearby NGOs in real time to donate surplus food instead of letting it go to waste.</p>
+
+    <div class="choice-cards">
+        <a href="/organizer/signup" class="choice-card">
+            <h4>I'm an Organizer</h4>
+            <p>Post surplus food from your event and connect with nearby NGOs instantly.</p>
+        </a>
+        <a href="/ngo/signup" class="choice-card">
+            <h4>I'm an NGO</h4>
+            <p>Get real-time alerts for surplus food near you and arrange pickups fast.</p>
+        </a>
+    </div>
+</div>
+</body>
+</html>

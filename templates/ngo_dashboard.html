@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NGO Dashboard - Food Donation Connect</title>
+    <link href="https://cdn.jsdelivr.net/npm/[email protected]/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Poppins', sans-serif; }
+        body {
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #ff9966, #ff5e62);
+            padding: 40px;
+        }
+        .top-bar {
+            margin-bottom: 30px;
+            color: white;
+        }
+        .top-bar h2 { font-weight: 700; }
+        .top-bar p { opacity: 0.9; }
+        .card-custom {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            border: none;
+            height: 100%;
+        }
+        .card-custom h5 { font-weight: 700; color: #333; }
+        .distance-badge {
+            background: #eee;
+            color: #333;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .btn-accept {
+            background: linear-gradient(135deg, #ff9966, #ff5e62);
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 10px;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 10px;
+        }
+        .btn-accept:hover { opacity: 0.9; color: white; }
+        .empty-text { color: white; font-size: 1.1rem; }
+    </style>
+</head>
+<body>
+<div class="top-bar">
+    <h2>Nearby Surplus Food</h2>
+    <p>Showing listings within 15 km of your location</p>
+</div>
+
+{% if nearby_listings|length == 0 %}
+    <p class="empty-text">No surplus food listings nearby right now. Check back soon!</p>
+{% endif %}
+
+<div class="row">
+    {% for entry in nearby_listings %}
+    <div class="col-md-4 mb-3">
+        <div class="card-custom">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+                <h5>{{ entry.listing.food_type }}</h5>
+                <span class="distance-badge">{{ entry.distance }} km</span>
+            </div>
+            <p class="mb-1"><strong>Quantity:</strong> {{ entry.listing.quantity }}</p>
+            <p class="mb-1"><strong>Location:</strong> {{ entry.listing.pickup_location }}</p>
+            <p class="mb-1"><strong>Expiry:</strong> {{ entry.listing.expiry_time }}</p>
+            <a href="/food/accept/{{ entry.listing.id }}" class="btn-accept text-center d-block">Accept Pickup</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+</body>
+</html>
